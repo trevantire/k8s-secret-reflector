@@ -86,3 +86,5 @@ Reflected copies are labeled with `secret-reflector/reflected: "true"` for easy 
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+<!-- history: 2026-05-23 -->
