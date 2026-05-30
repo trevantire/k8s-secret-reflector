@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 2026-05-30
+
+- feat: improve mirror logic handling
+
 ## 2026-05-29
 
 - feat: improve mirror logic handling
