@@ -88,3 +88,5 @@ Reflected copies are labeled with `secret-reflector/reflected: "true"` for easy 
 MIT — see [LICENSE](LICENSE).
 
 <!-- history: 2026-05-23 -->
+
+<!-- history: 2026-06-01 -->

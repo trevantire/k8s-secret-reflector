@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 2026-06-01
+
+- feat: error handling for namespace filtering
+
 ## 2026-05-31
 
 - feat: add validation logic
