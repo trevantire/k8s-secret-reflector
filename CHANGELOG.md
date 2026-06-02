@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 2026-06-02
+
+- feat: error handling for mirror logic
+
 ## 2026-06-01
 
 - feat: error handling for namespace filtering
