@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 2026-06-03
+
+- feat: error handling for secret watching
+
 ## 2026-06-02
 
 - feat: error handling for mirror logic
