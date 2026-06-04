@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 2026-06-04
+
+- docs: add API documentation
+
 ## 2026-06-03
 
 - feat: error handling for secret watching
