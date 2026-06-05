@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 2026-06-05
+
+- feat: add logging and diagnostics
+
 ## 2026-06-04
 
 - docs: add API documentation
