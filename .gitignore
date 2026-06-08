@@ -1,0 +1,8 @@
+manager
+*.exe
+*.test
+*.out
+vendor/
+.idea/
+*.swp
+*~

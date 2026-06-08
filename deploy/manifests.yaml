@@ -1,0 +1,92 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: secret-reflector-system
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: secret-reflector-controller
+  namespace: secret-reflector-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: secret-reflector-role
+rules:
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: [""]
+    resources: ["namespaces"]
+    verbs: ["get", "list"]
+  - apiGroups: ["coordination.k8s.io"]
+    resources: ["leases"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: secret-reflector-rolebinding
+subjects:
+  - kind: ServiceAccount
+    name: secret-reflector-controller
+    namespace: secret-reflector-system
+roleRef:
+  kind: ClusterRole
+  name: secret-reflector-role
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: secret-reflector-controller
+  namespace: secret-reflector-system
+  labels:
+    app: secret-reflector
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: secret-reflector
+  template:
+    metadata:
+      labels:
+        app: secret-reflector
+    spec:
+      serviceAccountName: secret-reflector-controller
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: manager
+          image: ghcr.io/trevantire/k8s-secret-reflector:latest
+          args:
+            - --leader-elect
+          ports:
+            - containerPort: 8080
+              name: metrics
+              protocol: TCP
+            - containerPort: 8081
+              name: health
+              protocol: TCP
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: health
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: health
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            limits:
+              cpu: 100m
+              memory: 128Mi
+            requests:
+              cpu: 50m
+              memory: 64Mi
+      terminationGracePeriodSeconds: 10
